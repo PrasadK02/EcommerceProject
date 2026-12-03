@@ -1,0 +1,47 @@
+<CodeBlock language="gitignore" editable>
+# ==============================
+# Angular Frontend
+# ==============================
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+
+==============================
+Spring Boot Backend
+==============================
+backend/target/
+backend/.log
+backend/.class
+==============================
+Environment Variables
+==============================
+.env
+.env.*
+!.env.example
+==============================
+Java / Maven
+==============================
+*.class
+*.jar
+*.war
+==============================
+IDE
+==============================
+.idea/
+.vscode/
+*.iml
+==============================
+Operating System
+==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+==============================
+Temporary Files
+==============================
+*.tmp
+*.bak
+*.swp
+*.tsbuildinfo
+</CodeBlock>

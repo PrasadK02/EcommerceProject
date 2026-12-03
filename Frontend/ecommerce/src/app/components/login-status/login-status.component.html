@@ -1,0 +1,7 @@
+<div class="login-status-header">
+    <div *ngIf="isAuthenticated && userFullName">
+    Welcome back {{userFullName}}
+</div>
+<button *ngIf="!isAuthenticated" routerLink="/login" class="btn btn-primary">Login</button>
+<button *ngIf="isAuthenticated" (click)="logout()" >LogOut</button>
+</div>

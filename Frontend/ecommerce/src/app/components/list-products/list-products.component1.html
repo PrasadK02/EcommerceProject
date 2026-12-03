@@ -1,0 +1,44 @@
+<div>
+    <div class="main-content">
+    <div class="container mx-5" >
+    </div>
+    <div class="section-content section-content-p30">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-3"*ngFor="let pdt of products">
+                    <div class="product-box" >
+                        <a routerLink="/product/{{pdt.id}}">
+                            <img src="{{pdt.imageurl}}" class="img-responsive">
+                        </a><br>
+                        <a routerLink="/product/{{pdt.id}}">
+                            <h2>{{pdt.name}}</h2>
+                        </a>
+                        <div class="price">{{pdt.unitPrice}}</div>
+                        <button class="btn btn-primary btn-sm" (click)="addToCart(pdt)">Add to Cart</button>
+                    </div>
+
+                </div>
+                <div class="alert alert-warning" *ngIf="!products.length">
+                    <p>No results Found for <em><b>{{errorMsg}}</b></em></p>
+                    <span style="font-size: 13px;">Try searching for another product or check spelling</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-pagination">
+            <ngb-pagination [(page)]="thePageNumber"
+            [pageSize]="thePageSize"
+            [collectionSize]="theTotalElements"
+            [boundaryLinks]="true"
+            (pageChange)="getProducts()">
+            </ngb-pagination>
+        </div>
+        <div style="margin: 1rem 500px;">
+            <span style="font-size: 2;">Page Size: </span>
+            <select #inpt (change)="updatedPageSize(inpt.value)">
+                <option selected="true">5</option>
+                <option>10</option>
+                <option>20</option>
+                <option>50</option>
+            </select></div>
+    </div>
+</div>

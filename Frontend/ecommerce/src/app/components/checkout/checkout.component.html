@@ -1,0 +1,216 @@
+<div class="main-content page-m">
+    <div class="section-content section-content-p30">
+        <div class="container-fluid">
+            <form [formGroup]="checkoutFormGroup" >
+                <!--Customer form Group-->
+                <div formGroupName="customer" class="form-area">
+                <h3>Customer</h3>
+
+                <div class="row">
+                    <div class="col-md-2 fw-semibold"><label>First Name: </label></div>
+                    <div class="col-md-9">
+                        <div class="input-space">
+                            <input formControlName="firstName" type="text">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2 fw-semibold"><label>Last Name: </label></div>
+                    <div class="col-md-9">
+                        <div class="input-space">
+                            <input formControlName="lastName" type="text">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2 fw-semibold"><label>Email: </label></div>
+                    <div class="col-md-9">
+                        <div class="input-space">
+                            <input formControlName="email" type="text">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Shipping Address Form Group-->
+            <div formGroupName="shippingAddress" class="form-area">
+            <h3>Shipping Address</h3>
+            <div class="row">
+                <div class="col-md-2 fw-semibold"><label>Country: </label></div>
+                <div class="col-md-9">
+                    <div class="input-space">
+                        <select formControlName="country" (change)="getStates('shippingAddress')" >
+                            <option *ngFor="let theCountry of countries" [ngValue]="theCountry">
+                                {{theCountry.name}}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-2 fw-semibold"><label>State: </label></div>
+                <div class="col-md-9">
+                    <div class="input-space">
+                        <select formControlName="state">
+                            <option *ngFor="let states of shippingAddressStates" [ngValue]="states">{{states.name}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-2 fw-semibold"><label>City: </label></div>
+                <div class="col-md-9">
+                    <div class="input-space">
+                        <input formControlName="city" type="text" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-2 fw-semibold"><label>Street: </label></div>
+                <div class="col-md-9">
+                    <div class="input-space">
+                        <input formControlName="street" type="text">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-2 fw-semibold"><label>Pin Code: </label></div>
+                <div class="col-md-9">
+                    <div class="input-space">
+                        <input formControlName="pinCode" type="text">
+                    </div>
+                </div>
+            </div>
+            </div>
+            <!--Checkbox-->
+            <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" (change)="copyAddress($event)" >
+                <label class="form-check-label" for="flexCheckDefault">
+                  Same as above
+                </label>
+              </div>
+            <!--Billing Address-->
+            <div formGroupName="billingAddress" class="form-area">
+                <h3>Billing Address</h3>
+                <div class="row">
+                    <div class="col-md-2 fw-semibold"><label>Country: </label></div>
+                    <div class="col-md-9">
+                        <div class="input-space">
+                            <select formControlName="country" (change)="getStates('billingAddress')">
+                                <option *ngFor="let theCountry of countries" [ngValue]="theCountry">{{theCountry.name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2 fw-semibold"><label>State: </label></div>
+                    <div class="col-md-9">
+                        <div class="input-space">
+                            <select formControlName="state">
+                                <option *ngFor="let states of billingAddressStates" [ngValue]="states">{{states.name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2 fw-semibold"><label>City: </label></div>
+                    <div class="col-md-9">
+                        <div class="input-space">
+                            <input formControlName="city" type="text" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2 fw-semibold"><label>Street: </label></div>
+                    <div class="col-md-9">
+                        <div class="input-space">
+                            <input formControlName="street" type="text">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2 fw-semibold"><label>Pin Code: </label></div>
+                    <div class="col-md-9">
+                        <div class="input-space">
+                            <input formControlName="pinCode" type="text">
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <!--Credit Card Details-->
+                <div formGroupName="cardDetails" class="form-area" >
+                    <h3>Credit Card Details</h3>
+                    <div class="row">
+                        <div class="col-md-2 fw-semibold"><label>Card Type: </label></div>
+                        <div class="col-md-9">
+                            <div class="input-space">
+                                <select formControlName="cardType">
+                                    <option >Union</option>
+                                    <option >SBI</option>
+                                    <option >IndusInd</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 fw-semibold"><label>Name on Card: </label></div>
+                        <div class="col-md-9">
+                            <div class="input-space">
+                                <input formControlName="cardName" type="text">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 fw-semibold"><label>Card Number: </label></div>
+                        <div class="col-md-9">
+                            <div class="input-space">
+                                <input formControlName="cardNum" type="text">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 fw-semibold"><label>Security Code: </label></div>
+                        <div class="col-md-9">
+                            <div class="input-space">
+                                <input formControlName="securityCode" type="text">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 fw-semibold"><label>Expiry Month: </label></div>
+                        <div class="col-md-9">
+                            <div class="input-space">
+                                <select formControlName="expMonth">
+                                    <option *ngFor="let year of crediCardMonths">
+                                    {{year}}
+                                </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 fw-semibold"><label>Expiry Year: </label></div>
+                        <div class="col-md-9">
+                            <div class="input-space">
+                                <select formControlName="expYear">
+                                    <option *ngFor="let month of creditCardYears">
+                                    {{month}}
+                                </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-area">
+                    <h3>Review Cart</h3>
+                    <p class="fw-bold">Total Quantity: {{totalQuantity}} </p>
+                    <p class="fw-bold">Shipping: FREE</p>
+                    <p class="fw-bold">Total Price: {{totalPrice}} </p>
+                   </div>
+            </form>
+            <div class="text-center">
+                <button (click)="onSubmit()" type="submit" class="btn btn-info text-white">Purchase</button>
+            </div>
+        </div>
+    </div>
+</div>

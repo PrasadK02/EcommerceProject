@@ -1,0 +1,13 @@
+<div class="detail-section">
+    <div class="container-fluid" *ngIf="product" >
+        <img src="{{product.imageurl}}" class="detail-img" style="width: 24rem;">
+        <h3>{{product.name}}</h3>
+        <div class="price">{{product.unitPrice}}</div>
+        <button  class="btn btn-primary" (click)="addToCartFromDetails(product)">Add to Cart</button>
+
+        <hr>
+        <h4>Description</h4>
+        <p>{{product.description}}</p>
+        <a routerLink="/products" class="mt-5">Go Back</a>
+    </div>
+</div>
